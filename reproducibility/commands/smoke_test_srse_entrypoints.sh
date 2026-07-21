@@ -85,7 +85,6 @@ common_cifar_args=(
   --lr_scheduler cosine
   --mixup_alpha 1.0
   --lsr 0.0
-  --ema_alpha 0.999
   --k_val 15
   --delta 0.25
   --history_len 15
@@ -156,7 +155,6 @@ run_crowd_main() {
     --lr_decay_rate 0.2 \
     --mixup_alpha 1.0 \
     --lsr 0.0 \
-    --ema_alpha 0.999 \
     --k_val 5 \
     --delta 1.0 \
     --history_len 15 \
@@ -175,9 +173,9 @@ run_crowd_main() {
 }
 
 run_crowd() {
-  run_crowd_main Benthic 3 pals_3fold
+  run_crowd_main Benthic 3 standard
   run_crowd_main Plankton 10 standard
-  run_crowd_main Treeversity 10 pals_3fold
+  run_crowd_main Treeversity 10 standard
 }
 
 run_topology() {
@@ -236,9 +234,9 @@ case "${target}" in
   cifar100) run_cifar_main CIFAR100 0.05 0.3 smoke/cifar100_q005_eta03 ;;
   cifar100h) run_cifar_main CIFAR100H 0.5 0.2 smoke/cifar100h_q05_eta02 ;;
   cifar) run_cifar ;;
-  benthic) run_crowd_main Benthic 3 pals_3fold ;;
+  benthic) run_crowd_main Benthic 3 standard ;;
   plankton) run_crowd_main Plankton 10 standard ;;
-  treeversity) run_crowd_main Treeversity 10 pals_3fold ;;
+  treeversity) run_crowd_main Treeversity 10 standard ;;
   crowd) run_crowd ;;
   topology) run_topology ;;
   component) run_component ;;

@@ -125,7 +125,6 @@ common_cifar_args=(
   --lr_scheduler cosine
   --mixup_alpha 1.0
   --lsr 0.0
-  --ema_alpha 0.999
   --k_val 15
   --delta 0.25
   --history_len 15
@@ -341,7 +340,6 @@ run_crowd_srse() {
     --lr_decay_rate 0.2 \
     --mixup_alpha 1.0 \
     --lsr 0.0 \
-    --ema_alpha 0.999 \
     --k_val 5 \
     --delta 1.0 \
     --history_len 15 \
@@ -360,12 +358,12 @@ run_crowd_srse() {
 }
 
 run_crowd_srse_table() {
-  run_crowd_srse Benthic 3 "${GPU_ID}" pals_3fold
-  run_crowd_srse Benthic 10 "${GPU_ID}" pals_3fold
+  run_crowd_srse Benthic 3 "${GPU_ID}" standard
+  run_crowd_srse Benthic 10 "${GPU_ID}" standard
   run_crowd_srse Plankton 3 "${GPU_ID}" standard
   run_crowd_srse Plankton 10 "${GPU_ID}" standard
-  run_crowd_srse Treeversity 3 "${GPU_ID}" pals_3fold
-  run_crowd_srse Treeversity 10 "${GPU_ID}" pals_3fold
+  run_crowd_srse Treeversity 3 "${GPU_ID}" standard
+  run_crowd_srse Treeversity 10 "${GPU_ID}" standard
   if [[ -f "${AGG_CROWD_SCRIPT}" ]]; then
     run_py "${AGG_CROWD_SCRIPT}" \
       --root "${OUT}/crowd_srse_table" \

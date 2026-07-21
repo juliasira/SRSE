@@ -311,7 +311,6 @@ def parse_args():
     parser.add_argument('--no_rectify', action='store_true', help='[Ablation] Disable Middleware Gating/Rectification.')
     
     
-    parser.add_argument('--ema_alpha', type=float, default=0.999, help='EMA momentum factor (default: 0.999).')
     # ---------------------------------------------
 
     

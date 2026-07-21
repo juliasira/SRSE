@@ -135,7 +135,6 @@ def parse_args():
     
     parser.add_argument('--mixup_alpha', type=float, default=1.0, help='Alpha for Mixup.')
     parser.add_argument('--lsr', type=float, default=0.5, help='Label smoothing rate.')
-    parser.add_argument('--ema_alpha', type=float, default=0.999, help='EMA momentum factor (default: 0.999).')
 
     
     parser.add_argument('--ablate_no_reliable_mixup', action='store_true',

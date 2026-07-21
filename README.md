@@ -105,8 +105,9 @@ bash reproducibility/commands/reproduce_srse_paper_experiments.sh crowd_srse_tab
 ```
 
 The crowdsourced target runs Benthic, Plankton, and Treeversity with both
-reported labels-per-image settings. The launchers use seeds 1, 2, and 3 by
-default and write each run under `OUT`.
+reported labels-per-image settings. Every public crowdsourced command uses the
+standard four-training-fold/one-test-fold protocol at `--slice 2`. The
+launchers use seeds 1, 2, and 3 by default and write each run under `OUT`.
 
 Run the ablation and supervision-state experiments:
 

@@ -74,7 +74,6 @@ common_cifar_args=(
   --mixup_alpha 1.0
   --lsr 0.0
   --consistency_weight 1.0
-  --ema_alpha 0.999
   --k_val 15
   --delta 0.25
   --history_len 15
